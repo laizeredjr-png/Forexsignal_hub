@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForexSignal Hub</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #061019;
+  color: #ffffff;
+  padding: 18px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #20d6a0;
+}
+
+.logo span {
+  color: white;
+}
+
+.status {
+  background: #123a32;
+  color: #20d6a0;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.subtitle {
+  color: #8294a8;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 25px 0 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.card {
+  background: #0b1728;
+  border: 1px solid #1c3045;
+  border-radius: 13px;
+  padding: 18px;
+}
+
+.card p {
+  color: #8ca0b5;
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+
+.card h3 {
+  font-size: 27px;
+}
+
+.green {
+  color: #20d6a0;
+}
+
+.red {
+  color: #ff6474;
+}
+
+.blue {
+  color: #55a9ff;
+}
+
+.sentiment {
+  background: #0b1728;
+  border: 1px solid #1c3045;
+  padding: 18px;
+  border-radius: 13px;
+  margin-top: 15px;
+}
+
+.sentiment-info {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  font-size: 13px;
+}
+
+.bar {
+  height: 10px;
+  background: #26374a;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.bar-buy {
+  width: 50%;
+  height: 100%;
+  background: #20d6a0;
+}
+
+.signal {
+  background: #0b1728;
+  border: 1px solid #1c3045;
+  border-radius: 13px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.signal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.buy {
+  background: #123a32;
+  color: #20d6a0;
+}
+
+.sell {
+  background: #401d28;
+  color: #ff6474;
+}
+
+.pending {
+  color: #ffc65b;
+}
+
+.empty {
+  text-align: center;
+  color: #8294a8;
+  padding: 25px 10px;
+}
+
+.admin {
+  background: #0b1728;
+  border: 1px solid #1c3045;
+  border-radius: 13px;
+  padding: 18px;
+  margin-top: 20px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  background: #061019;
+  border: 1px solid #263b50;
+  border-radius: 8px;
+  color: white;
+  margin: 8px 0 14px;
+}
+
+label {
+  color: #9aafc4;
+  font-size: 13px;
+}
+
+button {
+  width: 100%;
+  background: #147d60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #20a77f;
+}
+
+footer {
+  text-align: center;
+  color: #64778b;
+  font-size: 12px;
+  padding: 30px 0 15px;
+}
+
+@media (min-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div>
+    <div class="logo">FOREX<span>SIGNAL HUB</span></div>
+    <div class="subtitle">XAUUSD Trading Signals Platform</div>
+  </div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<h2>Dashboard Overview</h2>
+
+<div class="stats">
+
+  <div class="card">
+    <p>TOTAL SIGNALS</p>
+    <h3 class="blue" id="total">0</h3>
+  </div>
+
+  <div class="card">
+    <p>WIN RATE</p>
+    <h3 class="green" id="winrate">0%</h3>
+  </div>
+
+  <div class="card">
+    <p>WINS</p>
+    <h3 class="green" id="wins">0</h3>
+  </div>
+
+  <div class="card">
+    <p>LOSSES</p>
+    <h3 class="red" id="losses">0</h3>
+  </div>
+
+</div>
+
+<h2>Market Sentiment</h2>
+
+<div class="sentiment">
+  <div class="sentiment-info">
+    <span class="green" id="buyPercent">BUY 0%</span>
+    <span class="red" id="sellPercent">SELL 0%</span>
+  </div>
+  <div class="bar">
+    <div class="bar-buy" id="buyBar" style="width:0%"></div>
+  </div>
+  <p class="subtitle">Member sentiment will appear after member voting is connected.</p>
+</div>
+
+<h2>Latest XAUUSD Signals</h2>
+
+<div id="signals">
+  <div class="signal empty">
+    No signals published yet.
+  </div>
+</div>
+
+<h2>Admin Panel</h2>
+
+<div class="admin">
+  <h3>Publish New Signal</h3>
+  <br>
+
+  <label>Trade Direction</label>
+  <select id="direction">
+    <option value="BUY">BUY</option>
+    <option value="SELL">SELL</option>
+  </select>
+
+  <label>Entry Price</label>
+  <input type="number" id="entry" placeholder="Example: 4300.00" step="any">
+
+  <label>Stop Loss</label>
+  <input type="number" id="sl" placeholder="Stop Loss" step="any">
+
+  <label>Take Profit</label>
+  <input type="number" id="tp" placeholder="Take Profit" step="any">
+
+  <button onclick="publishSignal()">PUBLISH SIGNAL</button>
+</div>
+
+<footer>
+  FOREXSIGNAL HUB © 2026<br>
+  Trade with discipline. Manage your risk.
+</footer>
+
+</div>
+
+<script>
+let signals = [];
+
+function publishSignal() {
+  const direction = document.getElementById("direction").value;
+  const entry = document.getElementById("entry").value;
+  const sl = document.getElementById("sl").value;
+  const tp = document.getElementById("tp").value;
+
+  if (!entry || !sl || !tp) {
+    alert("Please fill in all signal fields.");
+    return;
+  }
+
+  if (
+    Number(entry) <= 0 ||
+    Number(sl) <= 0 ||
+    Number(tp) <= 0 ||
+    (direction === "BUY" &&
+      !(Number(sl) < Number(entry) && Number(tp) > Number(entry))) ||
+    (direction === "SELL" &&
+      !(Number(tp) < Number(entry) && Number(sl) > Number(entry)))
+  ) {
+    alert("Please check your Entry, Stop Loss and Take Profit.");
+    return;
+  }
+
+  signals.unshift({
+    direction,
+    entry,
+    sl,
+    tp,
+    result: "PENDING",
+    time: new Date().toLocaleString()
+  });
+
+  renderSignals();
+
+  document.getElementById("entry").value = "";
+  document.getElementById("sl").value = "";
+  document.getElementById("tp").value = "";
+}
+
+function renderSignals() {
+  const area = document.getElementById("signals");
+
+  area.innerHTML = "";
+
+  if (signals.length === 0) {
+    area.innerHTML =
+      '<div class="signal empty">No signals published yet.</div>';
+  }
+
+  signals.forEach((s, index) => {
+    const item = document.createElement("div");
+    item.className = "signal";
+
+    item.innerHTML = `
+      <div class="signal-header">
+        <span class="badge ${s.direction === "BUY" ? "buy" : "sell"}">
+          XAUUSD ${s.direction}
+        </span>
+        <span class="pending">${s.result}</span>
+      </div>
+
+      <p>Entry: ${s.entry}</p>
+      <p>Stop Loss: ${s.sl}</p>
+      <p>Take Profit: ${s.tp}</p>
+      <p class="subtitle">${s.time}</p>
+
+      <br>
+      <button onclick="setResult(${index}, 'WIN')"
+        style="background:#147d60;margin-bottom:8px">
+        MARK WIN
+      </button>
+
+      <button onclick="setResult(${index}, 'LOSS')"
+        style="background:#a83245">
+        MARK LOSS
+      </button>
+    `;
+
+    area.appendChild(item);
+  });
+
+  updateStats();
+}
+
+function setResult(index, result) {
+  if (signals[index].result !== "PENDING") {
+    alert("This signal already has a result.");
+    return;
+  }
+
+  signals[index].result = result;
+  renderSignals();
+}
+
+function updateStats() {
+  const wins = signals.filter(s => s.result === "WIN").length;
+  const losses = signals.filter(s => s.result === "LOSS").length;
+  const closed = wins + losses;
+
+  document.getElementById("total").textContent = signals.length;
+  document.getElementById("wins").textContent = wins;
+  document.getElementById("losses").textContent = losses;
+
+  document.getElementById("winrate").textContent =
+    closed ? Math.round((wins / closed) * 100) + "%" : "0%";
+}
+
+renderSignals();
+</script>
+
+</body>
+</html>
